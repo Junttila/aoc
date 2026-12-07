@@ -4,7 +4,6 @@ import {filePathForJS, fileToArray} from './solutions/scripts/fileToArray';
 import allSolutions from './solutions/allSolutions';
 import * as fs from 'fs';
 import path = require('node:path');
-import fetch from 'cross-fetch';
 import {env} from 'process';
 
 const YEAR = '2026';
