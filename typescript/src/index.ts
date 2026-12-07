@@ -7,7 +7,7 @@ import path = require('node:path');
 import {env} from 'process';
 
 const YEAR = '2026';
-const DAY = 1;
+const DAY = 2;
 const AOC_INPUT_URI = `https://adventofcode.com/${YEAR}/day/${DAY}/input`;
 const EXAMPLE_FILE_NAME = `src/solutions/${YEAR}/day${DAY}/example.txt`;
 const INPUT_FILE_NAME = `src/solutions/${YEAR}/day${DAY}/input.txt`;
