@@ -5,7 +5,7 @@
   "main": "src/index.ts",
   "scripts": {
     "watch": "tsc -w",
-    "dev": "node --watch --enable-source-maps build/index.js",
+    "dev": "node scripts/dev.js",
     "debug": "node --enable-source-maps build/index.js",
     "pretty": "prettier --write \"./src/**/*.{ts,tsx,json}\"",
     "lint": "prettier --check \"./src/**/*.{ts,tsx,json}\"",
