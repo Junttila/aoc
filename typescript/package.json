@@ -5,8 +5,8 @@
   "main": "src/index.ts",
   "scripts": {
     "watch": "tsc -w",
-    "dev": "nodemon -r source-map-support/register build/index.js",
-    "debug": "node -r source-map-support/register build/index.js",
+    "dev": "node --watch --enable-source-maps build/index.js",
+    "debug": "node --enable-source-maps build/index.js",
     "pretty": "prettier --write \"./src/**/*.{ts,tsx,json}\"",
     "lint": "prettier --check \"./src/**/*.{ts,tsx,json}\"",
     "clean": "rm -rf build",
@@ -20,19 +20,16 @@
   "author": "Junttila",
   "license": "ISC",
   "devDependencies": {
-    "@types/node": "^26.6.11",
-    "nodemon": "^3.1.14",
+    "@types/node": "^24.19.4",
     "prettier": "^3.10.2",
-    "source-map-support": "^0.5.21",
     "typescript": "^7.0.2"
   },
   "dependencies": {
     "@types/md5": "^2.3.6",
-    "cross-fetch": "^4.1.0",
     "dotenv": "^18.0.10",
     "md5": "^2.3.0"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   }
 }
