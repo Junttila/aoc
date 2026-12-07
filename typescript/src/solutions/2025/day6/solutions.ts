@@ -34,8 +34,8 @@ const solutions: Array<Solution> = [
         (p.operator === '+'
           ? p.operands.reduce((acc2, o) => acc2 + o, 0)
           : p.operator === '*'
-          ? p.operands.reduce((acc2, o) => acc2 * o, 1)
-          : 0),
+            ? p.operands.reduce((acc2, o) => acc2 * o, 1)
+            : 0),
       0
     );
     return result;
@@ -83,8 +83,8 @@ const solutions: Array<Solution> = [
         (p.operator === '+'
           ? p.operands.reduce((acc2, o) => acc2 + o, 0)
           : p.operator === '*'
-          ? p.operands.reduce((acc2, o) => acc2 * o, 1)
-          : 0),
+            ? p.operands.reduce((acc2, o) => acc2 * o, 1)
+            : 0),
       0
     );
     return result;

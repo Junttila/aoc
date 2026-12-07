@@ -29,8 +29,8 @@ const solutions: Array<Solution> = [
             instr.op === 'turn on'
               ? true
               : instr.op === 'turn off'
-              ? false
-              : !grid[y][x];
+                ? false
+                : !grid[y][x];
 
           onCount += grid[y][x] === prevState ? 0 : grid[y][x] ? 1 : -1;
         }
@@ -66,10 +66,10 @@ const solutions: Array<Solution> = [
             instr.op === 'turn on'
               ? 1
               : instr.op === 'toggle'
-              ? 2
-              : grid[y][x] > 0
-              ? -1
-              : 0;
+                ? 2
+                : grid[y][x] > 0
+                  ? -1
+                  : 0;
 
           totalBrightness += grid[y][x] - prevState;
         }

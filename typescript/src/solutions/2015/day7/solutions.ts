@@ -82,14 +82,14 @@ function resolve(
   return wire.op === 'AND'
     ? left & right
     : wire.op === 'OR'
-    ? left | right
-    : wire.op === 'LSHIFT'
-    ? left << right
-    : wire.op === 'RSHIFT'
-    ? left >> right
-    : wire.op === 'NOT'
-    ? ~left
-    : 0;
+      ? left | right
+      : wire.op === 'LSHIFT'
+        ? left << right
+        : wire.op === 'RSHIFT'
+          ? left >> right
+          : wire.op === 'NOT'
+            ? ~left
+            : 0;
 }
 
 type Wire =

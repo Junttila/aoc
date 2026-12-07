@@ -96,8 +96,8 @@ function height(c: string) {
   return c === 'S'
     ? 'a'.charCodeAt(0)
     : c === 'E'
-    ? 'z'.charCodeAt(0)
-    : c.charCodeAt(0);
+      ? 'z'.charCodeAt(0)
+      : c.charCodeAt(0);
 }
 
 interface Position {

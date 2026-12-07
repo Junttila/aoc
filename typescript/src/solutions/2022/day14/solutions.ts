@@ -104,7 +104,7 @@ function createMap(input: string[]) {
     dests.forEach(d => {
       let x = s.x,
         y = s.y;
-      for (; Math.abs(x - d.x) !== 0 || Math.abs(y - d.y) !== 0; ) {
+      for (; Math.abs(x - d.x) !== 0 || Math.abs(y - d.y) !== 0;) {
         canvas[y][x] = '#';
         x += x < d.x ? 1 : x > d.x ? -1 : 0;
         y += y < d.y ? 1 : y > d.y ? -1 : 0;
@@ -158,7 +158,7 @@ function createMap2(input: string[]) {
     dests.forEach(d => {
       let x = s.x,
         y = s.y;
-      for (; Math.abs(x - d.x) !== 0 || Math.abs(y - d.y) !== 0; ) {
+      for (; Math.abs(x - d.x) !== 0 || Math.abs(y - d.y) !== 0;) {
         canvas[y][x] = '#';
         x += x < d.x ? 1 : x > d.x ? -1 : 0;
         y += y < d.y ? 1 : y > d.y ? -1 : 0;

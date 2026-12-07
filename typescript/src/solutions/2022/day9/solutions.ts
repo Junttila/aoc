@@ -94,12 +94,12 @@ function moveHead(head: Pos, dir: Dir): Pos {
   return dir === Dir.U
     ? {x: head.x, y: head.y - 1}
     : dir === Dir.D
-    ? {x: head.x, y: head.y + 1}
-    : dir === Dir.L
-    ? {x: head.x - 1, y: head.y}
-    : dir === Dir.R
-    ? {x: head.x + 1, y: head.y}
-    : head;
+      ? {x: head.x, y: head.y + 1}
+      : dir === Dir.L
+        ? {x: head.x - 1, y: head.y}
+        : dir === Dir.R
+          ? {x: head.x + 1, y: head.y}
+          : head;
 }
 
 function follow(a: Pos, b: Pos) {

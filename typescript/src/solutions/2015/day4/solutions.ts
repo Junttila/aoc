@@ -1,5 +1,5 @@
 import {Solution} from '../../../types';
-import * as md5 from 'md5';
+import md5 from 'md5';
 
 const solutions: Array<Solution> = [
   // Solution part 1
