@@ -7,7 +7,7 @@ const solutions: Array<Solution> = [
 
     let distance = 0;
 
-    const pos = lines[0].split('').reduce((acc, c) => {
+    lines[0].split('').reduce((acc, c) => {
       const targetPos = checkpoints.indexOf(c);
       if (targetPos === -1) return acc;
       const diff = targetPos - acc;
@@ -17,13 +17,11 @@ const solutions: Array<Solution> = [
           : diff < 0
           ? diff + checkpoints.length
           : diff;
-      console.log({movement});
       distance += movement;
-      return (acc + movement) % checkpoints.length;
+      return targetPos;
     }, 0);
 
-    console.log(distance);
-    return 'no answer';
+    return distance;
   },
   // Solution part 2
   (lines: string[]) => {
