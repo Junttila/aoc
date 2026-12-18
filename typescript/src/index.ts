@@ -3,7 +3,7 @@ import {fileToArray} from './solutions/scripts/fileToArray.ts';
 import allSolutions from './solutions/allSolutions.ts';
 
 const YEAR = '2026';
-const DAY = 2;
+const DAY = 3;
 const AOC_INPUT_URI = `https://adventofcode.com/${YEAR}/day/${DAY}/input`;
 const EXAMPLE_FILE_NAME = `src/solutions/${YEAR}/day${DAY}/example.txt`;
 const INPUT_FILE_NAME = `src/solutions/${YEAR}/day${DAY}/input.txt`;
@@ -37,9 +37,8 @@ if (!currentFile) {
     if (content) {
       await writeFile(INPUT_FILE_NAME, content);
     }
-  }
-  if (result.status === 404) {
-    console.log(`404 returned, day ${DAY} not started?`);
+  } else {
+    console.log(`HTTP Not OK returned, day ${DAY} not started?`);
   }
 }
 
