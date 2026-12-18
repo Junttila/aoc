@@ -34,11 +34,9 @@ const solutions: Array<Solution> = [
     let totalDistance = 0;
     let programResult = '';
     while (instructions.values().some(value => value > 0)) {
-      // console.log(instructions.entries());
       const availableInstructions = Array.from(instructions.keys()).filter(
         k => (instructions.get(k) ?? 0) > 0
       );
-      // console.log(availableInstructions);
 
       const bestInstruction = availableInstructions.sort(
         (a, b) =>
@@ -46,12 +44,11 @@ const solutions: Array<Solution> = [
       )[0];
       const distance = rankInstruction(currentPos, bestInstruction);
 
-      totalDistance += distance;
+      totalDistance += distance + ((instructions.get(bestInstruction)??0)-1)*6;
       instructions.set(
         bestInstruction,
-        (instructions.get(bestInstruction) ?? 1) - 1
+        0
       );
-      programResult += bestInstruction;
       currentPos = bestInstruction;
     }
     console.log(programResult)
