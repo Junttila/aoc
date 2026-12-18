@@ -1,4 +1,4 @@
-import {Solution} from '../../../types';
+import type {Solution} from '../../../types.ts';
 
 const solutions: Array<Solution> = [
   // Solution part 1

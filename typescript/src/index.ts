@@ -1,64 +1,51 @@
-import * as dotenv from 'dotenv';
-dotenv.config();
-import {filePathForJS, fileToArray} from './solutions/scripts/fileToArray';
-import allSolutions from './solutions/allSolutions';
-import * as fs from 'fs';
-import path = require('node:path');
-import {env} from 'process';
+import {readFile, writeFile} from 'node:fs/promises';
+import {fileToArray} from './solutions/scripts/fileToArray.ts';
+import allSolutions from './solutions/allSolutions.ts';
 
 const YEAR = '2026';
 const DAY = 2;
 const AOC_INPUT_URI = `https://adventofcode.com/${YEAR}/day/${DAY}/input`;
 const EXAMPLE_FILE_NAME = `src/solutions/${YEAR}/day${DAY}/example.txt`;
 const INPUT_FILE_NAME = `src/solutions/${YEAR}/day${DAY}/input.txt`;
-const AOC_SESSION = env.AOC_SESSION || '';
-let currentFile;
+const AOC_SESSION = process.env.AOC_SESSION ?? '';
 
+let currentFile = '';
 try {
-  currentFile = fs.readFileSync(
-    path.resolve(filePathForJS(INPUT_FILE_NAME)),
-    'utf8'
-  );
-} catch (e) {
+  currentFile = await readFile(INPUT_FILE_NAME, 'utf8');
+} catch {
   console.log("Couldn't read file, touching", INPUT_FILE_NAME);
-  fs.writeFile(INPUT_FILE_NAME, '', a => {
-    if (a !== null) {
-      throw a;
-    }
-  });
+  await writeFile(INPUT_FILE_NAME, '');
 }
 
-(async () => {
-  if (!currentFile) {
-    console.log('Input file empty!');
-    console.log(
-      'Fetching data for year',
-      YEAR,
-      'day',
-      DAY,
-      'from',
-      AOC_INPUT_URI
-    );
-    const result = await fetch(AOC_INPUT_URI, {
-      headers: {
-        cookie: `session=${AOC_SESSION}`,
-      },
-    });
-    if (result.status === 200) {
-      const content = await result.text();
-      if (content) {
-        fs.writeFile(INPUT_FILE_NAME, content, a => {
-          if (a !== null) {
-            throw a;
-          }
-        });
-      }
-    }
-    if (result.status === 404) {
-      console.log(`404 returned, day ${DAY} not started?`);
+if (!currentFile) {
+  console.log('Input file empty!');
+  console.log(
+    'Fetching data for year',
+    YEAR,
+    'day',
+    DAY,
+    'from',
+    AOC_INPUT_URI
+  );
+  const result = await fetch(AOC_INPUT_URI, {
+    headers: {
+      cookie: `session=${AOC_SESSION}`,
+    },
+  });
+  if (result.status === 200) {
+    const content = await result.text();
+    if (content) {
+      await writeFile(INPUT_FILE_NAME, content);
     }
   }
+  if (result.status === 404) {
+    console.log(`404 returned, day ${DAY} not started?`);
+  }
+}
 
+run();
+
+function run() {
   const inputAsLines = fileToArray(INPUT_FILE_NAME);
   if (inputAsLines.at(-1) === '') {
     inputAsLines.pop();
@@ -98,4 +85,4 @@ try {
       );
       console.log();
     });
-})();
+}

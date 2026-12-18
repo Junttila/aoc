@@ -1,5 +1,5 @@
-import {Solution} from '../../../types';
-import {createMatrix} from '../../scripts/createMatrix';
+import type {Solution} from '../../../types.ts';
+import {createMatrix} from '../../scripts/createMatrix.ts';
 
 const solutions: Array<Solution> = [
   // Solution part 1

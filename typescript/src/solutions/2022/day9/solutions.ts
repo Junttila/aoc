@@ -1,6 +1,6 @@
-import {range} from '../../scripts/range';
+import {range} from '../../scripts/range.ts';
 
-import {Solution} from '../../../types';
+import type {Solution} from '../../../types.ts';
 
 const solutions: Array<Solution> = [
   // Solution part 1
@@ -68,12 +68,8 @@ interface Rope2 {
   tail: Pos[];
 }
 
-enum Dir {
-  U = 'U',
-  D = 'D',
-  L = 'L',
-  R = 'R',
-}
+const Dir = {U: 'U', D: 'D', L: 'L', R: 'R'} as const;
+type Dir = (typeof Dir)[keyof typeof Dir];
 
 function move({head, tail}: Rope, dir: Dir) {
   const newHead: Pos = moveHead(head, dir);

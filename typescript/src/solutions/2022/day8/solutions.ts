@@ -1,4 +1,4 @@
-import {Solution} from '../../../types';
+import type {Solution} from '../../../types.ts';
 
 const solutions: Array<Solution> = [
   // Solution part 1
@@ -39,19 +39,16 @@ interface Position {
   y: number;
 }
 
-enum Direction {
-  NORTH,
-  EAST,
-  SOUTH,
-  WEST,
-}
+const Direction = {NORTH: 0, EAST: 1, SOUTH: 2, WEST: 3} as const;
+type Direction = (typeof Direction)[keyof typeof Direction];
+const directionNames = Object.keys(Direction) as Array<keyof typeof Direction>;
 
 function visible(forest: Forest, tree: Position): Set<Direction> {
   const dirs = new Set<Direction>();
   const height = forest[tree.y][tree.x];
 
   for (let d = 0; d < 4; d++) {
-    const dir = Direction[d];
+    const dir = directionNames[d];
     switch (dir) {
       case 'NORTH': {
         let visible = true;
@@ -109,7 +106,7 @@ function scenic(forest: Forest, tree: Position): Map<Direction, number> {
   const [maxX, maxY] = [forest[0].length - 1, forest.length - 1];
 
   for (let d = 0; d < 4; d++) {
-    const dir = Direction[d];
+    const dir = directionNames[d];
     switch (dir) {
       case 'NORTH': {
         if (tree.y <= 0) {

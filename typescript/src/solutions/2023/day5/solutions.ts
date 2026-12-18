@@ -1,6 +1,6 @@
-import {Solution} from '../../../types';
-import {mapIter} from '../../scripts/mapIter';
-import {splitArray} from '../../scripts/splitArray';
+import type {Solution} from '../../../types.ts';
+import {mapIter} from '../../scripts/mapIter.ts';
+import {splitArray} from '../../scripts/splitArray.ts';
 
 const solutions: Array<Solution> = [
   // Solution part 1

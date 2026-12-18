@@ -1,14 +1,5 @@
-import * as fs from 'fs';
-import path = require('node:path');
+import {readFileSync} from 'node:fs';
 
 export function fileToArray(fileName: string) {
-  const fileString = fs.readFileSync(
-    path.resolve(filePathForJS(fileName)),
-    'utf8'
-  );
-  return fileString.split('\n');
-}
-
-export function filePathForJS(path: string) {
-  return `${path}`;
+  return readFileSync(fileName, 'utf8').split('\n');
 }

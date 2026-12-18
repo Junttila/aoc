@@ -1,6 +1,6 @@
-import {Solution} from '../../../types';
-import {setIntersect} from '../../scripts/setIntersect';
-import {mapIter} from '../../scripts/mapIter';
+import type {Solution} from '../../../types.ts';
+import {setIntersect} from '../../scripts/setIntersect.ts';
+import {mapIter} from '../../scripts/mapIter.ts';
 
 const solutions: Array<Solution> = [
   // Solution part 1

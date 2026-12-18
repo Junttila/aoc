@@ -1,5 +1,5 @@
-import {splitArray} from '../../scripts/splitArray';
-import {Solution} from '../../../types';
+import {splitArray} from '../../scripts/splitArray.ts';
+import type {Solution} from '../../../types.ts';
 
 const solutions: Array<Solution> = [
   // Solution part 1

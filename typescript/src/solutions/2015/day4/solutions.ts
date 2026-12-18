@@ -1,5 +1,7 @@
-import {Solution} from '../../../types';
-import md5 from 'md5';
+import type {Solution} from '../../../types.ts';
+import {createHash} from 'node:crypto';
+
+const md5 = (s: string) => createHash('md5').update(s).digest('hex');
 
 const solutions: Array<Solution> = [
   // Solution part 1

@@ -1,35 +1,28 @@
 {
   "name": "aoc-junttila",
   "version": "1.0.0",
+  "private": true,
+  "type": "module",
   "description": "",
   "main": "src/index.ts",
   "scripts": {
-    "watch": "tsc -w",
-    "dev": "node scripts/dev.js",
-    "debug": "node --enable-source-maps build/index.js",
-    "pretty": "prettier --write \"./src/**/*.{ts,tsx,json}\"",
-    "lint": "prettier --check \"./src/**/*.{ts,tsx,json}\"",
-    "clean": "rm -rf build",
-    "compile": "tsc",
-    "fix": "prettier --write \"./src/**/*.{ts,tsx,json}\"",
-    "prepare": "npm run compile",
-    "pretest": "npm run compile",
-    "posttest": "npm run lint"
+    "start": "node --env-file-if-exists=.env src/index.ts",
+    "dev": "node --watch-path=src --env-file-if-exists=.env src/index.ts",
+    "typecheck": "tsc",
+    "typecheck:watch": "tsc -w",
+    "format": "prettier --write \"./src/**/*.{ts,json}\"",
+    "lint": "prettier --check \"./src/**/*.{ts,json}\"",
+    "test": "npm run typecheck && npm run lint"
   },
   "keywords": [],
   "author": "Junttila",
   "license": "ISC",
   "devDependencies": {
-    "@types/node": "^24.19.4",
+    "@types/node": "^24.19.5",
     "prettier": "^3.10.2",
-    "typescript": "^7.0.2"
-  },
-  "dependencies": {
-    "@types/md5": "^2.3.6",
-    "dotenv": "^18.0.10",
-    "md5": "^2.3.0"
+    "typescript": "^7.1.2"
   },
   "engines": {
-    "node": ">=22"
+    "node": ">=24"
   }
 }

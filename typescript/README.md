@@ -1,7 +1,15 @@
 # Advent of Code
-Edit `YEAR` and `DAY` constants in `index.ts` to run selected solution.
+Edit `YEAR` and `DAY` constants in `src/index.ts` to run selected solution.
 
-Tries to download selected days input into `src/solutions/day{DAY}/input.txt`
+Tries to download selected day's input into `src/solutions/{YEAR}/day{DAY}/input.txt`
+using the `AOC_SESSION` cookie from `.env`.
+
+Requires Node 24+, which runs the TypeScript sources directly (no build step).
+
+- `npm run dev` – run and re-run on any change under `src/` (including `.txt` inputs)
+- `npm start` – run once
+- `npm run typecheck` – type-check with `tsc`
+- `npm run format` / `npm run lint` – Prettier write / check
 
 # Results 2022
 ```log

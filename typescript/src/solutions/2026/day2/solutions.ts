@@ -1,4 +1,4 @@
-import {Solution} from '../../../types';
+import type {Solution} from '../../../types.ts';
 
 const solutions: Array<Solution> = [
   // Solution part 1
@@ -15,8 +15,8 @@ const solutions: Array<Solution> = [
         diff === 0
           ? checkpoints.length
           : diff < 0
-          ? diff + checkpoints.length
-          : diff;
+            ? diff + checkpoints.length
+            : diff;
       distance += movement;
       return targetPos;
     }, 0);
